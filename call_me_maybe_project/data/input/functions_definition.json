@@ -1,0 +1,32 @@
+{
+    "functions": [
+        {
+            "name": "get_weather",
+            "description": "Get the weather for a city.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {"type": "string"},
+                    "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+                },
+                "required": ["city"],
+                "additionalProperties": false
+            },
+            "returns": {"type": "string"}
+        },
+        {
+            "name": "search_web",
+            "description": "Search the web for a topic.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"},
+                    "max_results": {"type": "integer", "minimum": 1}
+                },
+                "required": ["query"],
+                "additionalProperties": false
+            },
+            "returns": {"type": "array"}
+        }
+    ]
+}

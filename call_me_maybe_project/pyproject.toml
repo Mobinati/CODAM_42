@@ -1,0 +1,18 @@
+[project]
+name = "call-me-maybe"
+version = "0.1.0"
+description = "A beginner-friendly function-calling project using JSON constrained decoding."
+requires-python = ">=3.10"
+dependencies = [
+    "llm-sdk",
+]
+
+[tool.uv.sources]
+llm-sdk = { path = "llm_sdk", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

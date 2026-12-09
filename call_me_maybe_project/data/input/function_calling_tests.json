@@ -1,0 +1,4 @@
+[
+    {"prompt": "What is the weather in Amsterdam in celsius?"},
+    {"prompt": "Search the web for beginner Python tutorials and return five results."}
+]
