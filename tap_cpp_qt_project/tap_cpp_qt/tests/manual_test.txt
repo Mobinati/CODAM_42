@@ -1,0 +1,11 @@
+Manual smoke test (start server first):
+CONNECT alice
+LOOK
+MOVE north
+CHAT GLOBAL hello everyone
+WHO
+STATUS
+QUESTS
+QUIT
+
+Connect a second client as bob and test room/global events.
