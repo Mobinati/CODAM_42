@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by \<mtousian\>, \<ecarabal\>.*
+*This project has been created as part of the 42 curriculum by \<ecarabal\>, \<mtousian\>.*
 
 # TAP — The Answer Protocol
 
