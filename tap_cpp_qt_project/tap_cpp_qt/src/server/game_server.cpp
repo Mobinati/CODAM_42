@@ -6,9 +6,8 @@
 #include <QRegularExpression>
 #include <QTextStream>
 
-// ============================================================
+// ==============================================
 // CONSTRUCTOR
-// ============================================================
 
 // This constructor runs when a GameServer object is created.
 //
@@ -38,9 +37,8 @@ GameServer::GameServer(QObject *parent) : QObject(parent)
 }
 
 
-// ============================================================
+// =====================================================
 // START THE TCP SERVER
-// ============================================================
 
 // Start listening for incoming TCP connections on the given port.
 //
@@ -56,9 +54,8 @@ bool GameServer::start(quint16 port)
 }
 
 
-// ============================================================
+// ==================================================
 // LOAD THE GAME WORLD
-// ============================================================
 
 // This function creates the game map and its contents.
 //
@@ -66,9 +63,8 @@ bool GameServer::start(quint16 port)
 // hard-coding every room into the command-handling functions.
 void GameServer::loadWorld()
 {
-    // --------------------------------------------------------
+    // -----------------------------------------------
     // CREATE ROOMS
-    // --------------------------------------------------------
 
     // Create a small helper lambda for adding rooms.
     //
@@ -109,9 +105,8 @@ void GameServer::loadWorld()
     room("garden", "Hidden Garden", "A peaceful garden lies off the forest path.");
 
 
-    // --------------------------------------------------------
+    // ------------------------------------------------
     // CREATE EXITS BETWEEN ROOMS
-    // --------------------------------------------------------
 
     // Create another helper lambda.
     //
@@ -168,9 +163,8 @@ void GameServer::loadWorld()
     exit("garden", "south", "forest");
 
 
-    // --------------------------------------------------------
+    // ----------------------------------------------
     // CREATE ITEM DEFINITIONS
-    // --------------------------------------------------------
 
     // Each item has:
     // 1. An internal ID.
@@ -204,9 +198,8 @@ void GameServer::loadWorld()
     };
 
 
-    // --------------------------------------------------------
+    // ----------------------------------------------
     // PLACE ITEMS IN ROOMS
-    // --------------------------------------------------------
 
     // The << operator appends an item ID to the room's item list.
     //
@@ -219,9 +212,8 @@ void GameServer::loadWorld()
     rooms_["garden"].items << "crystal";
 
 
-    // --------------------------------------------------------
+    // ------------------------------------------------
     // ADD NPCs TO ROOMS
-    // --------------------------------------------------------
 
     // NPC means Non-Player Character.
     // These are characters controlled by the game, not by players.
@@ -240,9 +232,8 @@ void GameServer::loadWorld()
     npcRoom_["cave_beast"] = "cave";
 
 
-    // --------------------------------------------------------
+    // -------------------------------------------------
     // ADD NPC DIALOGUE
-    // --------------------------------------------------------
 
     // Store dialogue lines for each NPC.
     // Each NPC ID is associated with a list of dialogue strings.
@@ -261,9 +252,8 @@ void GameServer::loadWorld()
     };
 
 
-    // --------------------------------------------------------
+    // -------------------------------------------------
     // SET ENEMY HEALTH
-    // --------------------------------------------------------
 
     // Give the cave beast 35 health points.
     // enemyHp_ stores the current health of each enemy.
@@ -271,9 +261,8 @@ void GameServer::loadWorld()
 }
 
 
-// ============================================================
+// ================================================
 // ACCEPT NEW CLIENT CONNECTIONS
-// ============================================================
 
 // This function is called when the server receives
 // the newConnection signal from QTcpServer.
@@ -290,9 +279,8 @@ void GameServer::acceptConnections()
         QTcpSocket *socket = server_.nextPendingConnection();
 
 
-        // ----------------------------------------------------
+        // ---------------------------------------------
         // HANDLE INCOMING DATA FROM THIS CLIENT
-        // ----------------------------------------------------
 
         // Connect this socket's readyRead signal to readClient().
         //
@@ -313,9 +301,8 @@ void GameServer::acceptConnections()
         );
 
 
-        // ----------------------------------------------------
+        // ----------------------------------------------
         // HANDLE CLIENT DISCONNECTION
-        // ----------------------------------------------------
 
         // Connect the disconnected signal to a cleanup function.
         //
@@ -336,9 +323,8 @@ void GameServer::acceptConnections()
         );
 
 
-        // ----------------------------------------------------
+        // ----------------------------
         // LOG THE CONNECTION
-        // ----------------------------------------------------
 
         // peerAddress() returns the remote client's IP address.
         // toString() converts the address into readable text.
@@ -358,9 +344,8 @@ void GameServer::acceptConnections()
 }
 
 
-// ============================================================
+// =================================================
 // READ DATA FROM A CLIENT
-// ============================================================
 
 // This function reads complete command lines from one client.
 void GameServer::readClient(QTcpSocket *socket)
@@ -392,9 +377,8 @@ void GameServer::readClient(QTcpSocket *socket)
 }
 
 
-// ============================================================
+// =====================================\=================
 // SEND A MESSAGE TO ONE CLIENT
-// ============================================================
 
 // Send one line of text through a client's TCP socket.
 void GameServer::send(QTcpSocket *socket, const QString &line)
@@ -416,9 +400,9 @@ void GameServer::send(QTcpSocket *socket, const QString &line)
 }
 
 
-// ============================================================
+// ======================================
 // REPLY TO A PLAYER
-// ============================================================
+
 
 // This is a helper function for sending a response to a Player.
 //
@@ -431,9 +415,8 @@ void GameServer::reply(Player &player, const QString &line)
 }
 
 
-// ============================================================
+// ============================================
 // BROADCAST A MESSAGE TO PLAYERS IN ONE ROOM
-// ============================================================
 
 // Send a message to every player in a particular room.
 //
@@ -471,9 +454,8 @@ void GameServer::broadcastRoom(
 }
 
 
-// ============================================================
+// ===============================================
 // BROADCAST A MESSAGE TO ALL PLAYERS
-// ============================================================
 
 // Send a message to every registered player,
 // regardless of which room they are in.
@@ -488,9 +470,8 @@ void GameServer::broadcastGlobal(const QString &line)
 }
 
 
-// ============================================================
+// =====================================
 // WRITE SERVER LOGS
-// ============================================================
 
 // Save information about server events.
 //
@@ -520,9 +501,8 @@ void GameServer::log(
     row["event"] = event;
 
 
-    // --------------------------------------------------------
+    // ---------------------------------------------------
     // WRITE THE EVENT TO A FILE
-    // --------------------------------------------------------
 
     // Create a QFile object representing the server log file.
     QFile file("tap-server.jsonl");
@@ -545,9 +525,8 @@ void GameServer::log(
     }
 
 
-    // --------------------------------------------------------
+    // ---------------------------------------------
     // ALSO PRINT THE EVENT THROUGH QT LOGGING
-    // --------------------------------------------------------
 
     // qInfo() sends an informational message to Qt's logging system.
     //
@@ -556,9 +535,8 @@ void GameServer::log(
 }
 
 
-// ============================================================
+// ==============================
 // FIND AN ITEM BY ID OR DISPLAY NAME
-// ============================================================
 
 // Search for an item using either its internal ID
 // or its display name.
@@ -603,9 +581,8 @@ QString GameServer::findItemId(const QString &text) const
 }
 
 
-// ============================================================
+// ==================================
 // PROCESS ONE INCOMING COMMAND LINE
-// ============================================================
 
 // This function receives a complete line from a client.
 //
@@ -625,9 +602,8 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
     );
 
 
-    // --------------------------------------------------------
+    // ---------------------------------------
     // CHECK WHETHER THE CLIENT HAS REGISTERED
-    // --------------------------------------------------------
 
     // players_ uses the socket as its key.
     //
@@ -648,9 +624,8 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
         }
 
 
-        // ----------------------------------------------------
+        // -----------------------------------
         // EXTRACT AND VALIDATE THE PLAYER NAME
-        // ----------------------------------------------------
 
         // mid(8) extracts the text starting at character index 8.
         //
@@ -672,9 +647,8 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
         }
 
 
-        // ----------------------------------------------------
+        // ----------------------=------------------------
         // CHECK WHETHER THE NAME IS ALREADY IN USE
-        // ----------------------------------------------------
 
         // Go through all registered players.
         for (const Player &p : players_)
@@ -691,9 +665,8 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
         }
 
 
-        // ----------------------------------------------------
+        // --------------------------------------------
         // REGISTER THE NEW PLAYER
-        // ----------------------------------------------------
 
         // Create a new Player object.
         Player p;
@@ -724,9 +697,8 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
     }
 
 
-    // --------------------------------------------------------
+    // ------------------------------------------
     // PROCESS COMMANDS FROM AN ALREADY REGISTERED PLAYER
-    // --------------------------------------------------------
 
     // Retrieve the Player object associated with this socket.
     //
@@ -755,9 +727,8 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
 }
 
 
-// ============================================================
+// ==========================================
 // SHOW THE PLAYER'S CURRENT ROOM
-// ============================================================
 
 // Build a JSON response containing information about the player's room.
 void GameServer::showLook(Player &p)
@@ -786,7 +757,7 @@ void GameServer::showLook(Player &p)
     QJsonArray people;
 
 
-    // ------------------------------------------------------
+    // --------------------------------------
     // ADD ROOM EXITS
 
     // Iterate through the exits of the current room.
@@ -821,7 +792,7 @@ void GameServer::showLook(Player &p)
     }
 
 
-    // ---------------------------------------------------
+    // ------------------------------------
     // ADD ROOM NPCs
 
     // Go through the NPC IDs in the room.
@@ -874,9 +845,8 @@ void GameServer::showLook(Player &p)
 }
 
 
-// ============================================================
+// ====================
 // HANDLE GAME COMMANDS
-// ============================================================
 
 // This is the main game command handler.
 //
@@ -1568,9 +1538,8 @@ void GameServer::handleCommand(
 }
 
 
-// ============================================================
+// ======================================
 // REMOVE A DISCONNECTED PLAYER
-// ============================================================
 
 // This function cleans up a player's game state
 // when their TCP socket disconnects.
