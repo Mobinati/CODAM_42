@@ -6,6 +6,7 @@
 #include <QLabel>
 #include <QListWidget>
 #include <QPushButton>
+#include <QHBoxLayout>
 
 class MainWindow : public QMainWindow {
     Q_OBJECT

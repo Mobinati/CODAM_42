@@ -5,10 +5,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 find_package(Qt6 REQUIRED COMPONENTS Core Network Widgets)
 
+#an executable named tap-server from two source files
+# server owns the game state.
 add_executable(tap-server src/server/main.cpp src/server/game_server.cpp)
+
+#allows source files to include headers using paths relative to src.
 target_include_directories(tap-server PRIVATE src)
+
+#Links the server against Qt Core and Qt Network. 
+#does not need Qt Widgets because it has no graphical interface
 target_link_libraries(tap-server PRIVATE Qt6::Core Qt6::Network)
 
+
+#lets create the terminal client. 
+#It needs Qt Core and Network, but not Widgets.
 add_executable(tap-cli src/cli/main.cpp)
 target_include_directories(tap-cli PRIVATE src)
 target_link_libraries(tap-cli PRIVATE Qt6::Core Qt6::Network)
