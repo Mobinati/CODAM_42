@@ -1,25 +1,147 @@
+
 {
-  "note": "Illustrative world data. The starter server currently loads its matching sample world in code; adapt the loader to make this file authoritative.",
   "rooms": [
-    "square",
-    "inn",
-    "market",
-    "forest",
-    "bridge",
-    "cave",
-    "tower",
-    "harbour",
-    "garden"
+    {
+      "id": "square",
+      "name": "Village Square",
+      "description": "A stone fountain stands in the centre.",
+      "exits": {
+        "north": "inn",
+        "east": "market"
+      },
+      "items": [],
+      "npcs": ["guide"]
+    },
+    {
+      "id": "inn",
+      "name": "Old Inn",
+      "description": "Warm light spills from the inn windows.",
+      "exits": {
+        "south": "square"
+      },
+      "items": [],
+      "npcs": []
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "description": "Stalls sell useful travel supplies.",
+      "exits": {
+        "west": "square",
+        "north": "forest"
+      },
+      "items": ["bread"],
+      "npcs": ["merchant"]
+    },
+    {
+      "id": "forest",
+      "name": "Whispering Forest",
+      "description": "Tall trees block much of the sunlight.",
+      "exits": {
+        "south": "market",
+        "east": "bridge",
+        "north": "garden"
+      },
+      "items": ["herbs"],
+      "npcs": []
+    },
+    {
+      "id": "bridge",
+      "name": "Old Bridge",
+      "description": "A wooden bridge crosses a dark stream.",
+      "exits": {
+        "west": "forest",
+        "south": "cave"
+      },
+      "items": [],
+      "npcs": []
+    },
+    {
+      "id": "cave",
+      "name": "Echo Cave",
+      "description": "You hear water dripping in the darkness.",
+      "exits": {
+        "north": "bridge",
+        "east": "tower"
+      },
+      "items": ["old_key"],
+      "npcs": ["cave_beast"]
+    },
+    {
+      "id": "tower",
+      "name": "Watch Tower",
+      "description": "The whole valley is visible from here.",
+      "exits": {
+        "west": "cave",
+        "south": "harbour"
+      },
+      "items": [],
+      "npcs": []
+    },
+    {
+      "id": "harbour",
+      "name": "Quiet Harbour",
+      "description": "Boats rock gently beside the pier.",
+      "exits": {
+        "north": "tower",
+        "west": "square"
+      },
+      "items": [],
+      "npcs": []
+    },
+    {
+      "id": "garden",
+      "name": "Hidden Garden",
+      "description": "A peaceful garden lies off the forest path.",
+      "exits": {
+        "south": "forest"
+      },
+      "items": ["crystal"],
+      "npcs": []
+    }
   ],
   "items": [
-    "herbs",
-    "bread",
-    "old_key",
-    "crystal"
+    {
+      "id": "herbs",
+      "name": "Healing Herbs",
+      "description": "A bundle of useful green herbs."
+    },
+    {
+      "id": "bread",
+      "name": "Fresh Bread",
+      "description": "A loaf wrapped in cloth."
+    },
+    {
+      "id": "old_key",
+      "name": "Old Key",
+      "description": "A rusty key with a strange mark."
+    },
+    {
+      "id": "crystal",
+      "name": "Blue Crystal",
+      "description": "A glowing crystal."
+    }
   ],
   "npcs": [
-    "guide",
-    "merchant",
-    "cave_beast"
+    {
+      "id": "guide",
+      "dialogue": [
+        "Welcome, traveller. Bring herbs to the inn keeper.",
+        "The forest path leads north."
+      ]
+    },
+    {
+      "id": "merchant",
+      "dialogue": [
+        "Take a look around. The bread is fresh."
+      ]
+    },
+    {
+      "id": "cave_beast",
+      "dialogue": [
+        "The beast growls and blocks your way."
+      ],
+      "enemy_hp": 35
+    }
   ]
 }

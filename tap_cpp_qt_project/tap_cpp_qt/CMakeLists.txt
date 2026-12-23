@@ -5,6 +5,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 find_package(Qt6 REQUIRED COMPONENTS Core Network Widgets)
 
+# Copy the game world next to the compiled executables.
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/data")
+
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/world.json"
+    "${CMAKE_CURRENT_BINARY_DIR}/data/world.json"
+    COPYONLY
+)
 #an executable named tap-server from two source files
 # server owns the game state.
 add_executable(tap-server src/server/main.cpp src/server/game_server.cpp)

@@ -1,33 +1,30 @@
+
 #include "game_server.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonArray>
-#include <QRegularExpression>
-#include <QTextStream>
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QDebug>
 
-// ==============================================
+
 // CONSTRUCTOR
 
-// This constructor runs when a GameServer object is created.
-//
-// QObject(parent) initialises the parent part of the object.
-// Qt uses parent-child relationships to manage object lifetimes.
 GameServer::GameServer(QObject *parent) : QObject(parent)
 {
-    // Create the rooms, exits, items, NPCs and enemies.
-    // This prepares the game world before players start connecting.
-    loadWorld();
+    QString errorMessage;
 
-    // Connect a Qt signal to one of our functions.
-    //
-    // &server_                  = the TCP server object.
-    // &QTcpServer::newConnection = signal emitted when a client connects.
-    // this                      = the current GameServer object.
-    // &GameServer::acceptConnections = function to execute.
-    //
-    // In simple terms:
-    // When a new client connects, acceptConnections() is called.
+    // Load and validate the world before accepting connections.
+    worldLoaded_ = loadWorld(&errorMessage);
+
+    if (!worldLoaded_)
+    {
+        qCritical().noquote()
+            << "Could not load game world:" << errorMessage;
+    }
+
     connect(
         &server_,
         &QTcpServer::newConnection,
@@ -37,229 +34,363 @@ GameServer::GameServer(QObject *parent) : QObject(parent)
 }
 
 
-// =====================================================
+
+// ==============================================
 // START THE TCP SERVER
 
-// Start listening for incoming TCP connections on the given port.
-//
-// quint16 is an unsigned 16-bit integer, suitable for port numbers.
-// The function returns true if the server starts successfully.
 bool GameServer::start(quint16 port)
 {
-    // QHostAddress::Any means the server listens on all
-    // available network interfaces.
-    //
-    // listen() starts the TCP server and returns true or false.
+    // Do not start if the world could not be loaded.
+    if (!worldLoaded_)
+    {
+        qCritical() << "Server startup cancelled: world is not loaded.";
+        return false;
+    }
+
     return server_.listen(QHostAddress::Any, port);
 }
 
 
-// ==================================================
-// LOAD THE GAME WORLD
+// ==============================================
+// LOAD AND VALIDATE THE GAME WORLD
 
-// This function creates the game map and its contents.
-//
-// The world is stored as data in containers instead of
-// hard-coding every room into the command-handling functions.
-void GameServer::loadWorld()
+bool GameServer::loadWorld(QString *errorMessage)
 {
-    // -----------------------------------------------
-    // CREATE ROOMS
+    // Build the path relative to the executable.
+    // CMake will copy world.json into the build/data directory.
+    const QString filePath =
+        QCoreApplication::applicationDirPath() + "/data/world.json";
 
-    // Create a small helper lambda for adding rooms.
-    //
-    // auto lets C++ automatically determine the variable's type.
-    //
-    // [this] allows the lambda to access members of the
-    // current GameServer object, such as rooms_.
-    //
-    // Parameters:
-    // id          = unique internal room identifier.
-    // name        = room name displayed to the player.
-    // description = description of the room.
-    auto room = [this](QString id, QString name, QString description)
+    QFile file(filePath);
+
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        // Create a new Room object.
-        Room r;
+        if (errorMessage)
+            *errorMessage = "Cannot open " + filePath + ": " + file.errorString();
 
-        // Set the room's display name.
-        r.name = name;
+        return false;
+    }
 
-        // Set the room's description.
-        r.description = description;
+    // Parse the JSON document.
+    QJsonParseError parseError;
+    const QJsonDocument document =
+        QJsonDocument::fromJson(file.readAll(), &parseError);
 
-        // Store the room in the rooms_ container.
-        // The room ID is the key, and the Room object is the value.
-        rooms_[id] = r;
-    };
-
-    // Add the rooms to the game world.
-    room("square", "Village Square", "A stone fountain stands in the centre.");
-    room("inn", "Old Inn", "Warm light spills from the inn windows.");
-    room("market", "Market", "Stalls sell useful travel supplies.");
-    room("forest", "Whispering Forest", "Tall trees block much of the sunlight.");
-    room("bridge", "Old Bridge", "A wooden bridge crosses a dark stream.");
-    room("cave", "Echo Cave", "You hear water dripping in the darkness.");
-    room("tower", "Watch Tower", "The whole valley is visible from here.");
-    room("harbour", "Quiet Harbour", "Boats rock gently beside the pier.");
-    room("garden", "Hidden Garden", "A peaceful garden lies off the forest path.");
-
-
-    // ------------------------------------------------
-    // CREATE EXITS BETWEEN ROOMS
-
-    // Create another helper lambda.
-    //
-    // It adds an exit from one room to another.
-    //
-    // from      = starting room.
-    // direction = direction the player must move.
-    // to        = destination room.
-    auto exit = [this](QString from, QString direction, QString to)
+    if (parseError.error != QJsonParseError::NoError)
     {
-        // Find the starting room and add an exit.
-        //
-        // The direction is the key.
-        // The destination room ID is the value.
-        //
-        // Example:
-        // rooms_["square"].exits["north"] = "inn";
-        rooms_[from].exits[direction] = to;
+        if (errorMessage)
+        {
+            *errorMessage =
+                "Invalid JSON at byte " +
+                QString::number(parseError.offset) +
+                ": " + parseError.errorString();
+        }
+
+        return false;
+    }
+
+    if (!document.isObject())
+    {
+        if (errorMessage)
+            *errorMessage = "The root of world.json must be a JSON object.";
+
+        return false;
+    }
+
+    const QJsonObject root = document.object();
+
+    // All three top-level sections must be arrays.
+    if (!root.value("rooms").isArray() ||
+        !root.value("items").isArray() ||
+        !root.value("npcs").isArray())
+    {
+        if (errorMessage)
+            *errorMessage = "world.json must contain rooms, items and npcs arrays.";
+
+        return false;
+    }
+
+    // Build temporary containers.
+    // The live world is only replaced after every validation succeeds.
+    QHash<QString, Room> newRooms;
+    QHash<QString, Item> newItems;
+    QHash<QString, int> newEnemyHp;
+    QHash<QString, QString> newNpcRoom;
+    QHash<QString, QStringList> newNpcDialogue;
+
+    auto fail = [errorMessage](const QString &message)
+    {
+        if (errorMessage)
+            *errorMessage = message;
+
+        return false;
     };
 
-    // Connect the rooms.
-    //
-    // Each direction is explicitly defined.
-    // A connection in one direction does not automatically
-    // create a connection in the opposite direction.
+    auto readRequiredString = [](const QJsonObject &object,
+                                 const QString &key,
+                                 QString &value)
+    {
+        const QJsonValue jsonValue = object.value(key);
 
-    exit("square", "north", "inn");
-    exit("inn", "south", "square");
+        if (!jsonValue.isString())
+            return false;
 
-    exit("square", "east", "market");
-    exit("market", "west", "square");
-
-    exit("market", "north", "forest");
-    exit("forest", "south", "market");
-
-    exit("forest", "east", "bridge");
-    exit("bridge", "west", "forest");
-
-    exit("bridge", "south", "cave");
-    exit("cave", "north", "bridge");
-
-    exit("cave", "east", "tower");
-    exit("tower", "west", "cave");
-
-    exit("tower", "south", "harbour");
-    exit("harbour", "north", "tower");
-
-    // This exit connects the harbour back to the square,
-    // closing the main loop of the map.
-    exit("harbour", "west", "square");
-
-    // The garden is an optional branch connected to the forest.
-    exit("forest", "north", "garden");
-    exit("garden", "south", "forest");
-
-
-    // ----------------------------------------------
-    // CREATE ITEM DEFINITIONS
-
-    // Each item has:
-    // 1. An internal ID.
-    // 2. A display name.
-    // 3. A description.
-    //
-    // items_ stores the item definitions, indexed by item ID.
-
-    items_["herbs"] = {
-        "herbs",
-        "Healing Herbs",
-        "A bundle of useful green herbs."
+        value = jsonValue.toString().trimmed();
+        return !value.isEmpty();
     };
 
-    items_["bread"] = {
-        "bread",
-        "Fresh Bread",
-        "A loaf wrapped in cloth."
-    };
+    // ------------------------------------------
+    // LOAD ROOMS
 
-    items_["old_key"] = {
-        "old_key",
-        "Old Key",
-        "A rusty key with a strange mark."
-    };
+    const QJsonArray roomArray = root.value("rooms").toArray();
 
-    items_["crystal"] = {
-        "crystal",
-        "Blue Crystal",
-        "A glowing crystal."
-    };
+    if (roomArray.isEmpty())
+        return fail("The world must contain at least one room.");
 
+    for (const QJsonValue &value : roomArray)
+    {
+        if (!value.isObject())
+            return fail("Every room entry must be a JSON object.");
 
-    // ----------------------------------------------
-    // PLACE ITEMS IN ROOMS
+        const QJsonObject object = value.toObject();
 
-    // The << operator appends an item ID to the room's item list.
-    //
-    // The item definitions are stored separately in items_.
-    // These lists tell us where the items can currently be found.
+        QString id;
+        QString name;
+        QString description;
 
-    rooms_["forest"].items << "herbs";
-    rooms_["market"].items << "bread";
-    rooms_["cave"].items << "old_key";
-    rooms_["garden"].items << "crystal";
+        if (!readRequiredString(object, "id", id) ||
+            !readRequiredString(object, "name", name) ||
+            !readRequiredString(object, "description", description))
+        {
+            return fail("Every room needs a non-empty id, name and description.");
+        }
 
+        if (newRooms.contains(id))
+            return fail("Duplicate room ID: " + id);
 
-    // ------------------------------------------------
-    // ADD NPCs TO ROOMS
+        if (!object.value("exits").isObject() ||
+            !object.value("items").isArray() ||
+            !object.value("npcs").isArray())
+        {
+            return fail("Room " + id +
+                        " must have exits object, items array and npcs array.");
+        }
 
-    // NPC means Non-Player Character.
-    // These are characters controlled by the game, not by players.
+        Room room;
+        room.name = name;
+        room.description = description;
 
-    // Add each NPC ID to the room where it is located.
-    rooms_["square"].npcs << "guide";
-    rooms_["market"].npcs << "merchant";
-    rooms_["cave"].npcs << "cave_beast";
+        // Read exits. Their destination references are checked later,
+        // after every room has been loaded.
+        const QJsonObject exits = object.value("exits").toObject();
 
-    // Store the room location of each NPC.
-    //
-    // This creates a mapping:
-    // NPC ID -> Room ID.
-    npcRoom_["guide"] = "square";
-    npcRoom_["merchant"] = "market";
-    npcRoom_["cave_beast"] = "cave";
+        for (auto it = exits.begin(); it != exits.end(); ++it)
+        {
+            const QString direction = it.key().trimmed().toLower();
 
+            if (direction.isEmpty() || !it.value().isString())
+                return fail("Invalid exit in room " + id);
 
-    // -------------------------------------------------
-    // ADD NPC DIALOGUE
+            const QString destination = it.value().toString().trimmed();
 
-    // Store dialogue lines for each NPC.
-    // Each NPC ID is associated with a list of dialogue strings.
+            if (destination.isEmpty())
+                return fail("Empty exit destination in room " + id);
 
-    npcDialogue_["guide"] = {
-        "Welcome, traveller. Bring herbs to the inn keeper.",
-        "The forest path leads north."
-    };
+            if (room.exits.contains(direction))
+                return fail("Duplicate exit direction in room " + id);
 
-    npcDialogue_["merchant"] = {
-        "Take a look around. The bread is fresh."
-    };
+            room.exits.insert(direction, destination);
+        }
 
-    npcDialogue_["cave_beast"] = {
-        "The beast growls and blocks your way."
-    };
+        // Read item IDs placed in this room.
+        const QJsonArray roomItems = object.value("items").toArray();
 
+        for (const QJsonValue &itemValue : roomItems)
+        {
+            if (!itemValue.isString() ||
+                itemValue.toString().trimmed().isEmpty())
+            {
+                return fail("Invalid item ID in room " + id);
+            }
 
-    // -------------------------------------------------
-    // SET ENEMY HEALTH
+            room.items.append(itemValue.toString().trimmed());
+        }
 
-    // Give the cave beast 35 health points.
-    // enemyHp_ stores the current health of each enemy.
-    enemyHp_["cave_beast"] = 35;
+        // Read NPC IDs placed in this room.
+        const QJsonArray roomNpcs = object.value("npcs").toArray();
+
+        for (const QJsonValue &npcValue : roomNpcs)
+        {
+            if (!npcValue.isString() ||
+                npcValue.toString().trimmed().isEmpty())
+            {
+                return fail("Invalid NPC ID in room " + id);
+            }
+
+            room.npcs.append(npcValue.toString().trimmed());
+        }
+
+        newRooms.insert(id, room);
+    }
+
+    if (!newRooms.contains("square"))
+        return fail("The starting room 'square' is missing.");
+
+    // ------------------------------------------
+    // LOAD ITEM DEFINITIONS
+
+    const QJsonArray itemArray = root.value("items").toArray();
+
+    for (const QJsonValue &value : itemArray)
+    {
+        if (!value.isObject())
+            return fail("Every item entry must be a JSON object.");
+
+        const QJsonObject object = value.toObject();
+
+        QString id;
+        QString name;
+        QString description;
+
+        if (!readRequiredString(object, "id", id) ||
+            !readRequiredString(object, "name", name) ||
+            !readRequiredString(object, "description", description))
+        {
+            return fail("Every item needs a non-empty id, name and description.");
+        }
+
+        if (newItems.contains(id))
+            return fail("Duplicate item ID: " + id);
+
+        newItems.insert(id, Item{id, name, description});
+    }
+
+    // ------------------------------------------
+    // LOAD NPC DEFINITIONS
+
+    const QJsonArray npcArray = root.value("npcs").toArray();
+
+    for (const QJsonValue &value : npcArray)
+    {
+        if (!value.isObject())
+            return fail("Every NPC entry must be a JSON object.");
+
+        const QJsonObject object = value.toObject();
+
+        QString id;
+
+        if (!readRequiredString(object, "id", id))
+            return fail("Every NPC needs a non-empty id.");
+
+        if (newNpcDialogue.contains(id))
+            return fail("Duplicate NPC ID: " + id);
+
+        if (!object.value("dialogue").isArray())
+            return fail("NPC " + id + " must have a dialogue array.");
+
+        QStringList dialogue;
+        const QJsonArray dialogueArray = object.value("dialogue").toArray();
+
+        for (const QJsonValue &line : dialogueArray)
+        {
+            if (!line.isString() || line.toString().trimmed().isEmpty())
+                return fail("NPC " + id + " has an invalid dialogue line.");
+
+            dialogue.append(line.toString());
+        }
+
+        newNpcDialogue.insert(id, dialogue);
+
+        // enemy_hp is optional. If present, this NPC is an enemy.
+        if (object.contains("enemy_hp"))
+        {
+            const QJsonValue hpValue = object.value("enemy_hp");
+
+            if (!hpValue.isDouble() ||
+                hpValue.toInt() <= 0 ||
+                hpValue.toDouble() != hpValue.toInt())
+            {
+                return fail("NPC " + id + " has an invalid enemy_hp value.");
+            }
+
+            newEnemyHp.insert(id, hpValue.toInt());
+        }
+    }
+
+    // ------------------------------------------
+    // VALIDATE REFERENCES BETWEEN WORLD OBJECTS
+
+    QSet<QString> placedNpcs;
+
+    for (auto roomIt = newRooms.begin(); roomIt != newRooms.end(); ++roomIt)
+    {
+        const QString roomId = roomIt.key();
+        const Room &room = roomIt.value();
+
+        // Every exit must lead to an existing room.
+        for (auto exitIt = room.exits.begin();
+             exitIt != room.exits.end(); ++exitIt)
+        {
+            if (!newRooms.contains(exitIt.value()))
+            {
+                return fail("Room " + roomId +
+                            " has an exit to unknown room " + exitIt.value());
+            }
+        }
+
+        // Every placed item must have a definition.
+        for (const QString &itemId : room.items)
+        {
+            if (!newItems.contains(itemId))
+            {
+                return fail("Room " + roomId +
+                            " refers to unknown item " + itemId);
+            }
+        }
+
+        // Every placed NPC must have a definition and may only
+        // appear in one room.
+        for (const QString &npcId : room.npcs)
+        {
+            if (!newNpcDialogue.contains(npcId))
+            {
+                return fail("Room " + roomId +
+                            " refers to unknown NPC " + npcId);
+            }
+
+            if (placedNpcs.contains(npcId))
+                return fail("NPC " + npcId + " is placed in more than one room.");
+
+            placedNpcs.insert(npcId);
+            newNpcRoom.insert(npcId, roomId);
+        }
+    }
+
+    // Every NPC definition must be placed in a room.
+    for (auto npcIt = newNpcDialogue.begin();
+         npcIt != newNpcDialogue.end(); ++npcIt)
+    {
+        if (!placedNpcs.contains(npcIt.key()))
+            return fail("NPC " + npcIt.key() + " is not placed in any room.");
+    }
+
+    // ------------------------------------------
+    // COMMIT THE VALIDATED WORLD
+
+    // Replace the live world only after all checks pass.
+    rooms_ = newRooms;
+    items_ = newItems;
+    enemyHp_ = newEnemyHp;
+    npcRoom_ = newNpcRoom;
+    npcDialogue_ = newNpcDialogue;
+
+    qInfo() << "Loaded world:"
+            << rooms_.size() << "rooms,"
+            << items_.size() << "items,"
+            << npcDialogue_.size() << "NPCs.";
+
+    return true;
 }
-
 
 // ================================================
 // ACCEPT NEW CLIENT CONNECTIONS

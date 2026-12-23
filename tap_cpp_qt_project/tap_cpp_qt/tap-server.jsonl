@@ -23,3 +23,45 @@
 {"event":"response","level":"INFO","message":"EVT GLOBAL CHAT traveller hi there","time":"2026-12-21T12:23:04.441Z"}
 {"event":"response","level":"INFO","message":"OK","time":"2026-12-21T12:23:04.441Z"}
 {"event":"disconnect","ip":"::ffff:127.0.0.1","level":"INFO","player":"traveller","time":"2026-12-21T12:23:06.837Z"}
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:07:27.099Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-22T17:07:27.103Z"}
+{"command":"CONNECT mobina","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:07:36.999Z"}
+{"event":"response","level":"INFO","message":"OK connected","time":"2026-12-22T17:07:37.001Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE JOIN mobina","time":"2026-12-22T17:07:37.004Z"}
+{"event":"player_join","level":"INFO","player":"mobina","time":"2026-12-22T17:07:37.006Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:07:47.735Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-22T17:07:47.738Z"}
+{"command":"MOVE NORTH","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:07:55.231Z"}
+{"event":"response","level":"INFO","message":"OK room=inn","time":"2026-12-22T17:07:55.234Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"south:square\"],\"items\":[],\"npcs\":[],\"players\":[\"mobina\"],\"room\":{\"description\":\"Warm light spills from the inn windows.\",\"id\":\"inn\",\"name\":\"Old Inn\"}}","time":"2026-12-22T17:07:55.236Z"}
+{"command":"MOVE EAST","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:08:04.824Z"}
+{"event":"response","level":"INFO","message":"ERR 404 no exit that way","time":"2026-12-22T17:08:04.826Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:08:15.815Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"mobina\"],\"server\":1}","time":"2026-12-22T17:08:15.817Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:08:21.695Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"inn\"}","time":"2026-12-22T17:08:21.698Z"}
+{"command":"CHAT GLOBAL Hello everyone!","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:08:30.704Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL CHAT mobina Hello everyone!","time":"2026-12-22T17:08:30.706Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-22T17:08:30.709Z"}
+{"command":"CHAT ROOM Hello!","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:08:38.191Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT mobina Hello!","time":"2026-12-22T17:08:38.194Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-22T17:08:38.196Z"}
+{"command":"INVENTORY","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:08:50.823Z"}
+{"event":"response","level":"INFO","message":"OK []","time":"2026-12-22T17:08:50.826Z"}
+{"command":"TALK guide","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:09:13.127Z"}
+{"event":"response","level":"INFO","message":"ERR 404 NPC not here","time":"2026-12-22T17:09:13.130Z"}
+{"command":"QUEST herbs","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:09:20.410Z"}
+{"event":"response","level":"INFO","message":"OK quest.herbs active; find Healing Herbs in the forest","time":"2026-12-22T17:09:20.412Z"}
+{"event":"quest","level":"INFO","player":"mobina","quest":"herbs","time":"2026-12-22T17:09:20.414Z"}
+{"command":"QUESTS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:09:25.057Z"}
+{"event":"response","level":"INFO","message":"OK quests: quest.herbs (bring herbs), quest.beast (defeat cave_beast)","time":"2026-12-22T17:09:25.059Z"}
+{"command":"DEFEND","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:09:29.918Z"}
+{"event":"response","level":"INFO","message":"OK defending","time":"2026-12-22T17:09:29.920Z"}
+{"command":"FLEE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:09:35.194Z"}
+{"event":"response","level":"INFO","message":"OK fled room=square","time":"2026-12-22T17:09:35.196Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-22T17:09:35.198Z"}
+{"command":"pwd","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:41:51.817Z"}
+{"event":"response","level":"INFO","message":"ERR 400 unknown command","time":"2026-12-22T17:41:51.820Z"}
+{"command":"quit","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:41:55.641Z"}
+{"event":"response","level":"INFO","message":"OK bye","time":"2026-12-22T17:41:55.643Z"}
+{"event":"disconnect","ip":"::ffff:127.0.0.1","level":"INFO","player":"mobina","time":"2026-12-22T17:41:55.646Z"}

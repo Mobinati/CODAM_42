@@ -40,8 +40,9 @@ private:
     QHash<QString, QStringList> npcDialogue_;
     QHash<QString, QSet<QString>> questProgress_;
     QHash<QString, int> lastCommandMs_;
-    void loadWorld();
-    void acceptConnections();
+    // void loadWorld();
+    bool loadWorld(QString *errorMessage = nullptr);
+    bool worldLoaded_ = false;    void acceptConnections();
     void readClient(QTcpSocket *socket);
     void handleLine(QTcpSocket *socket, const QString &line);
     void send(QTcpSocket *socket, const QString &line);
