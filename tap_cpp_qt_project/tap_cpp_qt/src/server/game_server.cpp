@@ -545,7 +545,27 @@ void GameServer::reply(Player &player, const QString &line)
     send(player.socket, line);
 }
 
+void GameServer::sendError(
+    Player &player,
+    int code,
+    const QString &message
+)
+{
+    QString response =
+        "ERR " + QString::number(code) + " " + message;
 
+    reply(player, response);
+
+    log(
+        "WARN",
+        "protocol_error",
+        {
+            {"player", player.name},
+            {"code", code},
+            {"message", message}
+        }
+    );
+}
 // ============================================
 // BROADCAST A MESSAGE TO PLAYERS IN ONE ROOM
 
@@ -600,7 +620,19 @@ void GameServer::broadcastGlobal(const QString &line)
     }
 }
 
-
+void GameServer::broadcastGroup(
+    const QString &groupId,
+    const QString &line
+)
+{
+    for (auto it = players_.begin(); it != players_.end(); ++it)
+    {
+        if (it->groupId == groupId)
+        {
+            send(it.key(), line);
+        }
+    }
+}
 // =====================================
 // WRITE SERVER LOGS
 
@@ -790,7 +822,7 @@ void GameServer::handleLine(QTcpSocket *socket, const QString &line)
             // are treated as the same name.
             if (p.name.compare(name, Qt::CaseInsensitive) == 0)
             {
-                send(socket, "ERR 409 name already used");
+                send(socket, "ERR 201 NAME_IN_USE");
                 return;
             }
         }
@@ -1017,7 +1049,7 @@ void GameServer::handleCommand(
         // in the requested direction.
         if (!rooms_[p.room].exits.contains(direction))
         {
-            reply(p, "ERR 404 no exit that way");
+            reply(p, "ERR 301 NO_EXIT");
             return;
         }
 
@@ -1087,15 +1119,13 @@ void GameServer::handleCommand(
         }
 
         // If the scope is GLOBAL, send the message to everyone.
+
         if (scope == "GLOBAL")
         {
             broadcastGlobal(
                 "EVT GLOBAL CHAT " + p.name + " " + message
             );
         }
-
-        // If the scope is ROOM, send the message only
-        // to players in the sender's current room.
         else if (scope == "ROOM")
         {
             broadcastRoom(
@@ -1103,11 +1133,22 @@ void GameServer::handleCommand(
                 "EVT ROOM CHAT " + p.name + " " + message
             );
         }
+        else if (scope == "GROUP")
+        {
+            if (p.groupId.isEmpty())
+            {
+                sendError(p, 401, "NOT_IN_GROUP");
+                return;
+            }
 
-        // Reject any other chat scope.
+            broadcastGroup(
+                p.groupId,
+                "EVT GROUP CHAT " + p.name + " " + message
+            );
+        }
         else
         {
-            reply(p, "ERR 400 use CHAT GLOBAL or CHAT ROOM");
+            sendError(p, 400, "INVALID_CHAT_SCOPE");
             return;
         }
 
@@ -1139,7 +1180,7 @@ void GameServer::handleCommand(
         // - the item is not in the current room.
         if (id.isEmpty() || index < 0)
         {
-            reply(p, "ERR 404 item not here");
+            reply(p, "ERR 404 ITEM_NOT_FOUND");
             return;
         }
 
@@ -1183,7 +1224,7 @@ void GameServer::handleCommand(
         // Check that the item exists and is in the player's inventory.
         if (id.isEmpty() || !p.inventory.contains(id))
         {
-            reply(p, "ERR 404 item not carried");
+            reply(p, "ERR 404 ITEM_NOT_IN_INVENTORY");
             return;
         }
 
@@ -1254,7 +1295,7 @@ void GameServer::handleCommand(
         // Check whether this NPC exists in the current room.
         if (!rooms_[p.room].npcs.contains(npc))
         {
-            reply(p, "ERR 404 NPC not here");
+            reply(p, "ERR 404 NPC_NOT_FOUND");
             return;
         }
 
@@ -1301,15 +1342,18 @@ void GameServer::handleCommand(
         // Check that the target:
         // 1. Is present in the player's current room.
         // 2. Has an entry in enemyHp_, meaning it is an enemy.
-        if (
-            !rooms_[p.room].npcs.contains(npc) ||
-            !enemyHp_.contains(npc)
-        )
+
+        if (!rooms_[p.room].npcs.contains(npc))
         {
-            reply(p, "ERR 404 enemy not here");
+            sendError(p, 404, "NPC_NOT_FOUND");
             return;
         }
 
+        if (!enemyHp_.contains(npc))
+        {
+            sendError(p, 405, "NPC_NOT_HOSTILE");
+            return;
+        }
         // Calculate the player's attack damage.
         //
         // The ternary operator has this structure:
@@ -1631,13 +1675,263 @@ void GameServer::handleCommand(
 
     if (cmd == "GROUP")
     {
-        // Group functionality has not been configured.
-        // Tell the player to use room chat instead.
-        reply(
-            p,
-            "OK group feature is not configured; use ROOM chat"
-        );
+        QString action = arg.section(' ', 0, 0).toUpper();
+        QString target = arg.section(' ', 1).trimmed();
 
+        // --------------------------------------------------
+        // GROUP CREATE
+
+        if (action == "CREATE")
+        {
+            if (!p.groupId.isEmpty())
+            {
+                sendError(p, 402, "ALREADY_IN_GROUP");
+                return;
+            }
+
+            Group group;
+
+            // Generate a unique group ID.
+            group.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+
+            // The player who creates the group becomes its leader.
+            group.leader = p.name;
+            group.members.insert(p.name);
+
+            // Save the group and link the player to it.
+            groups_.insert(group.id, group);
+            p.groupId = group.id;
+
+            reply(p, "OK group=" + group.id);
+
+            log(
+                "INFO",
+                "group_created",
+                {
+                    {"group", group.id},
+                    {"leader", p.name}
+                }
+            );
+
+            return;
+        }
+
+        // --------------------------------------------------
+        // GROUP INVITE
+
+        if (action == "INVITE")
+        {
+            if (p.groupId.isEmpty())
+            {
+                sendError(p, 401, "NOT_IN_GROUP");
+                return;
+            }
+
+            if (target.isEmpty())
+            {
+                sendError(p, 400, "USERNAME_REQUIRED");
+                return;
+            }
+
+            auto groupIt = groups_.find(p.groupId);
+
+            if (groupIt == groups_.end())
+            {
+                p.groupId.clear();
+                sendError(p, 401, "NOT_IN_GROUP");
+                return;
+            }
+
+            // Find the requested player.
+            QTcpSocket *targetSocket = nullptr;
+            QString targetName;
+
+            for (auto it = players_.begin(); it != players_.end(); ++it)
+            {
+                if (it->name.compare(target, Qt::CaseInsensitive) == 0)
+                {
+                    targetSocket = it.key();
+                    targetName = it->name;
+                    break;
+                }
+            }
+
+            if (!targetSocket)
+            {
+                sendError(p, 404, "PLAYER_NOT_FOUND");
+                return;
+            }
+
+            if (!players_[targetSocket].groupId.isEmpty())
+            {
+                sendError(p, 402, "ALREADY_IN_GROUP");
+                return;
+            }
+
+            // Store the invitation using the player's actual username.
+            groupIt->invited.insert(targetName);
+
+            // Send the invitation event directly to that player.
+            send(
+                targetSocket,
+                "EVT GROUP INVITE " + groupIt->leader
+            );
+
+            reply(p, "OK");
+
+            log(
+                "INFO",
+                "group_invite",
+                {
+                    {"group", groupIt->id},
+                    {"from", p.name},
+                    {"to", targetName}
+                }
+            );
+
+            return;
+        }
+
+        // --------------------------------------------------
+        // GROUP JOIN
+
+        if (action == "JOIN")
+        {
+            if (!p.groupId.isEmpty())
+            {
+                sendError(p, 402, "ALREADY_IN_GROUP");
+                return;
+            }
+
+            if (target.isEmpty())
+            {
+                sendError(p, 400, "LEADER_NAME_REQUIRED");
+                return;
+            }
+
+            // Find the group using its leader's username.
+            auto groupIt = groups_.begin();
+
+            while (groupIt != groups_.end() &&
+                groupIt->leader.compare(
+                    target,
+                    Qt::CaseInsensitive
+                ) != 0)
+            {
+                ++groupIt;
+            }
+
+            if (groupIt == groups_.end())
+            {
+                sendError(p, 404, "GROUP_NOT_FOUND");
+                return;
+            }
+
+            // Only invited players can join.
+            if (!groupIt->invited.contains(p.name))
+            {
+                sendError(p, 403, "INVITATION_REQUIRED");
+                return;
+            }
+
+            QString groupId = groupIt->id;
+
+            groupIt->invited.remove(p.name);
+            groupIt->members.insert(p.name);
+
+            p.groupId = groupId;
+
+            // Notify all group members, including the new member.
+            broadcastGroup(
+                groupId,
+                "EVT GROUP JOIN " + p.name
+            );
+
+            reply(p, "OK group=" + groupId);
+
+            log(
+                "INFO",
+                "group_join",
+                {
+                    {"group", groupId},
+                    {"player", p.name}
+                }
+            );
+
+            return;
+        }
+
+        // --------------------------------------------------
+        // GROUP LEAVE
+
+        if (action == "LEAVE")
+        {
+            if (p.groupId.isEmpty())
+            {
+                sendError(p, 401, "NOT_IN_GROUP");
+                return;
+            }
+
+            QString groupId = p.groupId;
+
+            auto groupIt = groups_.find(groupId);
+
+            if (groupIt == groups_.end())
+            {
+                p.groupId.clear();
+                sendError(p, 401, "NOT_IN_GROUP");
+                return;
+            }
+
+            // Notify the group that this player is leaving.
+            broadcastGroup(
+                groupId,
+                "EVT GROUP LEAVE " + p.name
+            );
+
+            groupIt->members.remove(p.name);
+            p.groupId.clear();
+
+            // If the leader leaves, dissolve the group.
+            if (groupIt->leader == p.name)
+            {
+                for (const QString &memberName : groupIt->members)
+                {
+                    for (auto it = players_.begin(); it != players_.end(); ++it)
+                    {
+                        if (it->name == memberName)
+                        {
+                            it->groupId.clear();
+                            break;
+                        }
+                    }
+                }
+
+                groups_.erase(groupIt);
+            }
+            else if (groupIt->members.isEmpty())
+            {
+                groups_.erase(groupIt);
+            }
+
+            reply(p, "OK");
+
+            log(
+                "INFO",
+                "group_leave",
+                {
+                    {"group", groupId},
+                    {"player", p.name}
+                }
+            );
+
+            return;
+        }
+
+        // --------------------------------------------------
+        // INVALID GROUP ACTION
+
+        sendError(p, 400, "UNKNOWN_GROUP_COMMAND");
         return;
     }
 
@@ -1687,13 +1981,48 @@ void GameServer::removePlayer(QTcpSocket *socket)
     // Save the player's name and room BEFORE removing the player.
     //
     // We need these values later to notify other players.
+
     QString name = players_[socket].name;
     QString room = players_[socket].room;
+    QString groupId = players_[socket].groupId;
+
+    // Clean up group membership before removing the player.
+    if (!groupId.isEmpty() && groups_.contains(groupId))
+    {
+        auto groupIt = groups_.find(groupId);
+
+        // Notify the group that this player has left.
+        broadcastGroup(
+            groupId,
+            "EVT GROUP LEAVE " + name
+        );
+
+        groupIt->members.remove(name);
+
+        // If the leader disconnects, dissolve the group.
+        if (groupIt->leader == name)
+        {
+            for (const QString &memberName : groupIt->members)
+            {
+                for (auto it = players_.begin(); it != players_.end(); ++it)
+                {
+                    if (it->name == memberName)
+                    {
+                        it->groupId.clear();
+                        break;
+                    }
+                }
+            }
+
+            groups_.erase(groupIt);
+        }
+        else if (groupIt->members.isEmpty())
+        {
+            groups_.erase(groupIt);
+        }
+    }
 
     // Remove the player from the players_ container.
-    //
-    // After this, the server no longer considers this player
-    // to be registered or connected to the game.
     players_.remove(socket);
 
     // Notify the remaining players in the room
