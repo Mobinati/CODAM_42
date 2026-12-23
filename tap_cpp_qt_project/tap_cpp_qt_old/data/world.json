@@ -1,0 +1,25 @@
+{
+  "note": "Illustrative world data. The starter server currently loads its matching sample world in code; adapt the loader to make this file authoritative.",
+  "rooms": [
+    "square",
+    "inn",
+    "market",
+    "forest",
+    "bridge",
+    "cave",
+    "tower",
+    "harbour",
+    "garden"
+  ],
+  "items": [
+    "herbs",
+    "bread",
+    "old_key",
+    "crystal"
+  ],
+  "npcs": [
+    "guide",
+    "merchant",
+    "cave_beast"
+  ]
+}

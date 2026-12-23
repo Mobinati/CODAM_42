@@ -1,0 +1,25 @@
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T10:43:52.468Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-21T10:43:52.468Z"}
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T11:19:15.477Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-21T11:19:15.477Z"}
+{"command":"CONNECT traveller","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T11:19:15.478Z"}
+{"event":"response","level":"INFO","message":"OK connected","time":"2026-12-21T11:19:15.478Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE JOIN traveller","time":"2026-12-21T11:19:15.478Z"}
+{"event":"player_join","level":"INFO","player":"traveller","time":"2026-12-21T11:19:15.479Z"}
+{"command":"CHAT GLOBAL hi there","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T11:19:21.716Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL CHAT traveller hi there","time":"2026-12-21T11:19:21.716Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-21T11:19:21.716Z"}
+{"command":"CHAT ROOM hello","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T11:19:26.091Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller hello","time":"2026-12-21T11:19:26.091Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-21T11:19:26.091Z"}
+{"event":"disconnect","ip":"::ffff:127.0.0.1","level":"INFO","player":"traveller","time":"2026-12-21T11:19:28.857Z"}
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T12:22:59.249Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-21T12:22:59.249Z"}
+{"command":"CONNECT traveller","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T12:22:59.250Z"}
+{"event":"response","level":"INFO","message":"OK connected","time":"2026-12-21T12:22:59.250Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE JOIN traveller","time":"2026-12-21T12:22:59.251Z"}
+{"event":"player_join","level":"INFO","player":"traveller","time":"2026-12-21T12:22:59.251Z"}
+{"command":"CHAT GLOBAL hi there","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-21T12:23:04.441Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL CHAT traveller hi there","time":"2026-12-21T12:23:04.441Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-21T12:23:04.441Z"}
+{"event":"disconnect","ip":"::ffff:127.0.0.1","level":"INFO","player":"traveller","time":"2026-12-21T12:23:06.837Z"}
