@@ -65,3 +65,254 @@
 {"command":"quit","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-22T17:41:55.641Z"}
 {"event":"response","level":"INFO","message":"OK bye","time":"2026-12-22T17:41:55.643Z"}
 {"event":"disconnect","ip":"::ffff:127.0.0.1","level":"INFO","player":"mobina","time":"2026-12-22T17:41:55.646Z"}
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:32.677Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-26T11:49:32.678Z"}
+{"command":"CONNECT traveller","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:32.686Z"}
+{"event":"response","level":"INFO","message":"OK connected","time":"2026-12-26T11:49:32.687Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE JOIN traveller","time":"2026-12-26T11:49:32.687Z"}
+{"event":"player_join","level":"INFO","player":"traveller","time":"2026-12-26T11:49:32.687Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:32.700Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T11:49:32.701Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:32.701Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\"],\"server\":1}","time":"2026-12-26T11:49:32.701Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:32.701Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T11:49:32.701Z"}
+{"command":"MOVE north","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:40.530Z"}
+{"event":"response","level":"INFO","message":"OK room=inn","time":"2026-12-26T11:49:40.530Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"south:square\"],\"items\":[],\"npcs\":[],\"players\":[\"traveller\"],\"room\":{\"description\":\"Warm light spills from the inn windows.\",\"id\":\"inn\",\"name\":\"Old Inn\"}}","time":"2026-12-26T11:49:40.530Z"}
+{"command":"MOVE north","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:42.645Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T11:49:42.645Z"}
+{"command":"MOVE north","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:49:43.585Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T11:49:43.585Z"}
+{"command":"CHAT GLOBAL hi there","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:50:57.415Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL CHAT traveller hi there","time":"2026-12-26T11:50:57.415Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:50:57.415Z"}
+{"command":"CHAT ROOM hello","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:02.638Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller hello","time":"2026-12-26T11:51:02.638Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:02.638Z"}
+{"command":"CHAT ROOM check","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:10.365Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller check","time":"2026-12-26T11:51:10.365Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:10.368Z"}
+{"command":"CHAT ROOM d","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:11.175Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller d","time":"2026-12-26T11:51:11.176Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:11.176Z"}
+{"command":"CHAT ROOM d","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:11.855Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller d","time":"2026-12-26T11:51:11.855Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:11.855Z"}
+{"command":"CHAT ROOM fdf","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:12.454Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller fdf","time":"2026-12-26T11:51:12.454Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:12.454Z"}
+{"command":"CHAT ROOM gr","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:13.212Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller gr","time":"2026-12-26T11:51:13.212Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:13.212Z"}
+{"command":"CHAT ROOM r","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:13.630Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller r","time":"2026-12-26T11:51:13.630Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:13.630Z"}
+{"command":"CHAT ROOM gr","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:14.090Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller gr","time":"2026-12-26T11:51:14.090Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:14.090Z"}
+{"command":"CHAT ROOM ht","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:14.475Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller ht","time":"2026-12-26T11:51:14.475Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:14.475Z"}
+{"command":"CHAT ROOM h","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:14.800Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller h","time":"2026-12-26T11:51:14.800Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:14.800Z"}
+{"command":"CHAT ROOM h","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:15.068Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller h","time":"2026-12-26T11:51:15.069Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:15.069Z"}
+{"command":"CHAT ROOM rg","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:15.354Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller rg","time":"2026-12-26T11:51:15.354Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:15.354Z"}
+{"command":"CHAT ROOM r","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:15.620Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller r","time":"2026-12-26T11:51:15.621Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:15.621Z"}
+{"command":"CHAT ROOM ge","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:15.901Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller ge","time":"2026-12-26T11:51:15.901Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:15.901Z"}
+{"command":"CHAT ROOM f","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:16.179Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller f","time":"2026-12-26T11:51:16.179Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:16.179Z"}
+{"command":"CHAT ROOM e","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:16.458Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller e","time":"2026-12-26T11:51:16.458Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:16.458Z"}
+{"command":"CHAT ROOM fe","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:16.719Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller fe","time":"2026-12-26T11:51:16.719Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:16.720Z"}
+{"command":"CHAT ROOM g","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:17.015Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller g","time":"2026-12-26T11:51:17.016Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:17.016Z"}
+{"command":"CHAT ROOM r","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:17.296Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT traveller r","time":"2026-12-26T11:51:17.297Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T11:51:17.297Z"}
+{"command":"MOVE east","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:23.347Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T11:51:23.347Z"}
+{"command":"MOVE west","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:24.976Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T11:51:24.976Z"}
+{"command":"MOVE west","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:25.782Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T11:51:25.783Z"}
+{"command":"MOVE north","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:28.284Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T11:51:28.284Z"}
+{"command":"MOVE south","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:30.567Z"}
+{"event":"response","level":"INFO","message":"OK room=square","time":"2026-12-26T11:51:30.567Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T11:51:30.567Z"}
+{"command":"MOVE east","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:35.547Z"}
+{"event":"response","level":"INFO","message":"OK room=market","time":"2026-12-26T11:51:35.547Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"north:forest\",\"west:square\"],\"items\":[{\"id\":\"bread\",\"name\":\"Fresh Bread\"}],\"npcs\":[\"merchant\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"Stalls sell useful travel supplies.\",\"id\":\"market\",\"name\":\"Market\"}}","time":"2026-12-26T11:51:35.547Z"}
+{"command":"MOVE west","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T11:51:38.158Z"}
+{"event":"response","level":"INFO","message":"OK room=square","time":"2026-12-26T11:51:38.158Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T11:51:38.158Z"}
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:20.281Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-26T12:09:20.281Z"}
+{"command":"CONNECT traveller","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:20.296Z"}
+{"event":"response","level":"INFO","message":"ERR 201 NAME_IN_USE","time":"2026-12-26T12:09:20.296Z"}
+{"command":"QUIT","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:30.181Z"}
+{"event":"response","level":"INFO","message":"ERR 400 CONNECT required","time":"2026-12-26T12:09:30.182Z"}
+{"event":"connection","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:32.259Z"}
+{"event":"response","level":"INFO","message":"OK hello proto=1","time":"2026-12-26T12:09:32.259Z"}
+{"command":"CONNECT mobina","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:32.267Z"}
+{"event":"response","level":"INFO","message":"OK connected","time":"2026-12-26T12:09:32.268Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE JOIN mobina","time":"2026-12-26T12:09:32.268Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE JOIN mobina","time":"2026-12-26T12:09:32.268Z"}
+{"event":"player_join","level":"INFO","player":"mobina","time":"2026-12-26T12:09:32.268Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:32.282Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:32.282Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:32.283Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\",\"mobina\"],\"server\":2}","time":"2026-12-26T12:09:32.283Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:32.283Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:09:32.283Z"}
+{"command":"MOVE east","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:35.885Z"}
+{"event":"response","level":"INFO","message":"OK room=market","time":"2026-12-26T12:09:35.885Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE LEAVE mobina","time":"2026-12-26T12:09:35.887Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"north:forest\",\"west:square\"],\"items\":[{\"id\":\"bread\",\"name\":\"Fresh Bread\"}],\"npcs\":[\"merchant\"],\"players\":[\"mobina\"],\"room\":{\"description\":\"Stalls sell useful travel supplies.\",\"id\":\"market\",\"name\":\"Market\"}}","time":"2026-12-26T12:09:35.887Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:35.900Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:35.900Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:35.901Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\"],\"server\":2}","time":"2026-12-26T12:09:35.901Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:35.901Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:09:35.902Z"}
+{"command":"MOVE west","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:39.860Z"}
+{"event":"response","level":"INFO","message":"OK room=square","time":"2026-12-26T12:09:39.861Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE ENTER mobina","time":"2026-12-26T12:09:39.861Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:39.861Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:39.870Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:39.871Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:39.871Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\",\"mobina\"],\"server\":2}","time":"2026-12-26T12:09:39.871Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:39.871Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:09:39.871Z"}
+{"command":"MOVE north","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:41.399Z"}
+{"event":"response","level":"INFO","message":"OK room=inn","time":"2026-12-26T12:09:41.401Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE LEAVE mobina","time":"2026-12-26T12:09:41.401Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"south:square\"],\"items\":[],\"npcs\":[],\"players\":[\"mobina\"],\"room\":{\"description\":\"Warm light spills from the inn windows.\",\"id\":\"inn\",\"name\":\"Old Inn\"}}","time":"2026-12-26T12:09:41.401Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:41.409Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:41.410Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:41.410Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\"],\"server\":2}","time":"2026-12-26T12:09:41.410Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:41.410Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:09:41.411Z"}
+{"command":"MOVE south","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:42.214Z"}
+{"event":"response","level":"INFO","message":"OK room=square","time":"2026-12-26T12:09:42.215Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE ENTER mobina","time":"2026-12-26T12:09:42.215Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:42.215Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:42.224Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:42.224Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:42.224Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\",\"mobina\"],\"server\":2}","time":"2026-12-26T12:09:42.224Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:42.225Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:09:42.225Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:09:58.808Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:09:58.808Z"}
+{"command":"INVENTORY","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:10:07.861Z"}
+{"event":"response","level":"INFO","message":"OK []","time":"2026-12-26T12:10:07.861Z"}
+{"command":"DEFEND","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:10:14.199Z"}
+{"event":"response","level":"INFO","message":"OK defending","time":"2026-12-26T12:10:14.199Z"}
+{"command":"GROUP CREATE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:10:41.951Z"}
+{"event":"response","level":"INFO","message":"OK group=f3ec7d96-2201-450b-a147-7ed2d41f9779","time":"2026-12-26T12:10:41.951Z"}
+{"event":"group_created","group":"f3ec7d96-2201-450b-a147-7ed2d41f9779","leader":"mobina","level":"INFO","time":"2026-12-26T12:10:41.951Z"}
+{"command":"GROUP LEAVE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:10:45.724Z"}
+{"event":"response","level":"INFO","message":"EVT GROUP LEAVE mobina","time":"2026-12-26T12:10:45.724Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T12:10:45.724Z"}
+{"event":"group_leave","group":"f3ec7d96-2201-450b-a147-7ed2d41f9779","level":"INFO","player":"mobina","time":"2026-12-26T12:10:45.724Z"}
+{"command":"GROUP JOIN","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:11:23.524Z"}
+{"event":"response","level":"INFO","message":"ERR 400 LEADER_NAME_REQUIRED","time":"2026-12-26T12:11:23.525Z"}
+{"code":400,"event":"protocol_error","level":"WARN","message":"LEADER_NAME_REQUIRED","player":"mobina","time":"2026-12-26T12:11:23.525Z"}
+{"command":"GROUP JOIN MOBINA","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:11:35.288Z"}
+{"event":"response","level":"INFO","message":"ERR 404 GROUP_NOT_FOUND","time":"2026-12-26T12:11:35.288Z"}
+{"code":404,"event":"protocol_error","level":"WARN","message":"GROUP_NOT_FOUND","player":"mobina","time":"2026-12-26T12:11:35.288Z"}
+{"command":"GROUP CREATE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:11:40.885Z"}
+{"event":"response","level":"INFO","message":"OK group=8caa2b87-27d4-41a3-b46f-e7d262c187d5","time":"2026-12-26T12:11:40.885Z"}
+{"event":"group_created","group":"8caa2b87-27d4-41a3-b46f-e7d262c187d5","leader":"mobina","level":"INFO","time":"2026-12-26T12:11:40.885Z"}
+{"command":"GROUP JOIN GROUP JOIN","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:11:51.383Z"}
+{"event":"response","level":"INFO","message":"ERR 402 ALREADY_IN_GROUP","time":"2026-12-26T12:11:51.383Z"}
+{"code":402,"event":"protocol_error","level":"WARN","message":"ALREADY_IN_GROUP","player":"mobina","time":"2026-12-26T12:11:51.383Z"}
+{"command":"GROUP CREATE MINE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:12:15.022Z"}
+{"event":"response","level":"INFO","message":"ERR 402 ALREADY_IN_GROUP","time":"2026-12-26T12:12:15.023Z"}
+{"code":402,"event":"protocol_error","level":"WARN","message":"ALREADY_IN_GROUP","player":"mobina","time":"2026-12-26T12:12:15.023Z"}
+{"command":"GROUP LEAVE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:12:32.199Z"}
+{"event":"response","level":"INFO","message":"EVT GROUP LEAVE mobina","time":"2026-12-26T12:12:32.199Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T12:12:32.199Z"}
+{"event":"group_leave","group":"8caa2b87-27d4-41a3-b46f-e7d262c187d5","level":"INFO","player":"mobina","time":"2026-12-26T12:12:32.199Z"}
+{"command":"GROUP CREAT MINE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:12:47.073Z"}
+{"event":"response","level":"INFO","message":"ERR 400 UNKNOWN_GROUP_COMMAND","time":"2026-12-26T12:12:47.074Z"}
+{"code":400,"event":"protocol_error","level":"WARN","message":"UNKNOWN_GROUP_COMMAND","player":"mobina","time":"2026-12-26T12:12:47.074Z"}
+{"command":"CHAT GLOBAL HI","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:02.316Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL CHAT mobina HI","time":"2026-12-26T12:13:02.316Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL CHAT mobina HI","time":"2026-12-26T12:13:02.316Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T12:13:02.316Z"}
+{"command":"CHAT ROOM HI","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:06.931Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT mobina HI","time":"2026-12-26T12:13:06.931Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM CHAT mobina HI","time":"2026-12-26T12:13:06.931Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T12:13:06.931Z"}
+{"command":"CHAT GROUP HI","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:11.640Z"}
+{"event":"response","level":"INFO","message":"ERR 401 NOT_IN_GROUP","time":"2026-12-26T12:13:11.640Z"}
+{"code":401,"event":"protocol_error","level":"WARN","message":"NOT_IN_GROUP","player":"mobina","time":"2026-12-26T12:13:11.640Z"}
+{"command":"GROUP CREATE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:16.056Z"}
+{"event":"response","level":"INFO","message":"OK group=28ea2e94-1522-4d7b-9054-d66be392073b","time":"2026-12-26T12:13:16.056Z"}
+{"event":"group_created","group":"28ea2e94-1522-4d7b-9054-d66be392073b","leader":"mobina","level":"INFO","time":"2026-12-26T12:13:16.057Z"}
+{"command":"JOIN MOBINA","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:35.319Z"}
+{"event":"response","level":"INFO","message":"ERR 400 unknown command","time":"2026-12-26T12:13:35.319Z"}
+{"command":"JOIN","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:42.401Z"}
+{"event":"response","level":"INFO","message":"ERR 400 unknown command","time":"2026-12-26T12:13:42.401Z"}
+{"command":"GROUP CREATE","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:47.756Z"}
+{"event":"response","level":"INFO","message":"ERR 402 ALREADY_IN_GROUP","time":"2026-12-26T12:13:47.756Z"}
+{"code":402,"event":"protocol_error","level":"WARN","message":"ALREADY_IN_GROUP","player":"mobina","time":"2026-12-26T12:13:47.756Z"}
+{"command":"CHAT GROUP HI","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:13:55.838Z"}
+{"event":"response","level":"INFO","message":"EVT GROUP CHAT mobina HI","time":"2026-12-26T12:13:55.838Z"}
+{"event":"response","level":"INFO","message":"OK","time":"2026-12-26T12:13:55.838Z"}
+{"command":"MOVE east","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:13.109Z"}
+{"event":"response","level":"INFO","message":"OK room=market","time":"2026-12-26T12:14:13.109Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE LEAVE mobina","time":"2026-12-26T12:14:13.109Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"north:forest\",\"west:square\"],\"items\":[{\"id\":\"bread\",\"name\":\"Fresh Bread\"}],\"npcs\":[\"merchant\"],\"players\":[\"mobina\"],\"room\":{\"description\":\"Stalls sell useful travel supplies.\",\"id\":\"market\",\"name\":\"Market\"}}","time":"2026-12-26T12:14:13.109Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:13.118Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:14:13.118Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:13.119Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\"],\"server\":2}","time":"2026-12-26T12:14:13.119Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:13.119Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:14:13.119Z"}
+{"command":"MOVE east","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:13.291Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T12:14:13.292Z"}
+{"command":"MOVE west","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:28.364Z"}
+{"event":"response","level":"INFO","message":"OK room=square","time":"2026-12-26T12:14:28.365Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE ENTER mobina","time":"2026-12-26T12:14:28.365Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:14:28.365Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:28.375Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\",\"mobina\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:14:28.375Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:28.375Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\",\"mobina\"],\"server\":2}","time":"2026-12-26T12:14:28.375Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:28.376Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:14:28.376Z"}
+{"command":"MOVE south","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:30.533Z"}
+{"event":"response","level":"INFO","message":"ERR 301 NO_EXIT","time":"2026-12-26T12:14:30.533Z"}
+{"command":"MOVE north","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:32.836Z"}
+{"event":"response","level":"INFO","message":"OK room=inn","time":"2026-12-26T12:14:32.836Z"}
+{"event":"response","level":"INFO","message":"EVT ROOM PRESENCE LEAVE mobina","time":"2026-12-26T12:14:32.836Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"south:square\"],\"items\":[],\"npcs\":[],\"players\":[\"mobina\"],\"room\":{\"description\":\"Warm light spills from the inn windows.\",\"id\":\"inn\",\"name\":\"Old Inn\"}}","time":"2026-12-26T12:14:32.836Z"}
+{"command":"LOOK","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:32.847Z"}
+{"event":"response","level":"INFO","message":"OK {\"exits\":[\"east:market\",\"north:inn\"],\"items\":[],\"npcs\":[\"guide\"],\"players\":[\"traveller\"],\"room\":{\"description\":\"A stone fountain stands in the centre.\",\"id\":\"square\",\"name\":\"Village Square\"}}","time":"2026-12-26T12:14:32.848Z"}
+{"command":"WHO","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:32.848Z"}
+{"event":"response","level":"INFO","message":"OK {\"room\":[\"traveller\"],\"server\":2}","time":"2026-12-26T12:14:32.848Z"}
+{"command":"STATUS","event":"command","ip":"::ffff:127.0.0.1","level":"INFO","time":"2026-12-26T12:14:32.848Z"}
+{"event":"response","level":"INFO","message":"OK {\"combat\":\"ready\",\"hp\":100,\"room\":\"square\"}","time":"2026-12-26T12:14:32.848Z"}
+{"event":"response","level":"INFO","message":"EVT GROUP LEAVE mobina","time":"2026-12-26T12:15:09.259Z"}
+{"event":"response","level":"INFO","message":"EVT GLOBAL PRESENCE LEAVE mobina","time":"2026-12-26T12:15:09.260Z"}
+{"event":"disconnect","ip":"::ffff:127.0.0.1","level":"INFO","player":"mobina","time":"2026-12-26T12:15:09.260Z"}
